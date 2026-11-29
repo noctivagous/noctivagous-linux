@@ -1,0 +1,5 @@
+# Fetched and built by build.sh; neither is committed
+# (same convention as the grid extension's godot-cpp clone).
+lexbor/
+ext/godot-cpp/
+project/.godot/

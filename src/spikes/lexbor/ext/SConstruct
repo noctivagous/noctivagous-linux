@@ -1,0 +1,21 @@
+#!/usr/bin/env python
+# Spike: lexbor binding GDExtension (document-browser direction).
+# Same shape as the NCTXML grid extension's SConstruct: build
+# against the shared godot-cpp checkout (prebuilt there), link
+# lexbor statically, land the .so in the spike project's bin/.
+import os
+
+env = SConscript("godot-cpp/SConstruct")
+
+spike_root = os.path.dirname(os.path.abspath("SConstruct"))
+lexbor_root = os.path.join(spike_root, "..", "lexbor")
+
+env.Append(CPPPATH=["src/", os.path.join(lexbor_root, "source")])
+env.Append(LIBPATH=[os.path.join(lexbor_root, "build")])
+env.Append(LIBS=["lexbor_static"])
+
+sources = Glob("src/*.cpp")
+
+libpath = "../project/bin/libnctlexbor.linux.x86_64" + env["SHLIBSUFFIX"]
+library = env.SharedLibrary(libpath, source=sources)
+Default(library)

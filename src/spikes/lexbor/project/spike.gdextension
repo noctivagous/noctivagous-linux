@@ -1,0 +1,8 @@
+[configuration]
+
+entry_symbol = "nctlexbor_library_init"
+compatibility_minimum = "4.1"
+
+[libraries]
+
+linux.x86_64 = "res://bin/libnctlexbor.linux.x86_64.so"
